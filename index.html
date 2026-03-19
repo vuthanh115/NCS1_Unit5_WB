@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Unit 5 Workbook">
+    <title>Unit 5 Workbook: Practice</title>
+    <style>
+        /* --- WORKBOOK THEME (NATURE GREEN) --- */
+        :root {
+            --primary: #16a34a;
+            /* Green */
+            --primary-dark: #14532d;
+            /* Dark Green */
+            --secondary: #ea580c;
+            /* Orange */
+            --bg: #f0fdf4;
+            /* Light Mint */
+            --white: #ffffff;
+            --text: #374151;
+            --font-main: "Comic Sans MS", "Chalkboard SE", sans-serif;
+            --input-border: #86efac;
+            --input-focus: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+            color: white;
+            padding: 15px;
+            padding-top: max(15px, env(safe-area-inset-top));
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        header h1 { margin: 0; font-size: 1.4rem; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); }
+        header p { margin: 5px 0 0 0; font-size: 0.8rem; opacity: 0.9; }
+
+        /* --- CONTENT AREA --- */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 120px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .section { display: none; animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .section.active { display: block; }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- UI COMPONENTS --- */
+        .card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 2px solid #bbf7d0;
+        }
+
+        h2, h3, h4 { margin-top: 0; color: var(--primary-dark); }
+
+        /* --- AUDIO BUTTONS --- */
+        .speak-btn {
+            background: #dcfce7; color: var(--primary); border: 2px solid #86efac;
+            width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; cursor: pointer; margin-right: 10px; flex-shrink: 0; box-shadow: 0 3px 0 #4ade80;
+        }
+        .speak-btn:active { transform: translateY(3px); box-shadow: none; }
+
+        .speak-btn-sm {
+            background: #fff; border: 1px solid #86efac; color: var(--primary);
+            width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; cursor: pointer; margin-right: 8px; flex-shrink: 0; box-shadow: 0 2px 0 #bbf7d0; vertical-align: middle;
+        }
+        .speak-btn-sm:active { transform: translateY(2px); box-shadow: none; background: #dcfce7; }
+
+        /* --- INPUTS FOR PRACTICE --- */
+        .practice-input {
+            width: 100%; padding: 10px; border: 2px solid var(--input-border); border-radius: 10px; font-family: inherit;
+            font-size: 1rem; margin-top: 5px; margin-bottom: 10px; background: #fff; transition: border-color 0.3s;
+        }
+        .practice-input:focus { border-color: var(--input-focus); background: #f0fdf4; }
+
+        textarea.practice-input { height: 80px; resize: vertical; }
+
+        .inline-input {
+            width: 100px; display: inline-block; padding: 5px; margin: 0 5px; text-align: center;
+            border-radius: 8px; border: 2px solid var(--input-border); background: #fff;
+        }
+
+        select.inline-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1em; padding-right: 2.5rem;
+        }
+
+        .question-item { margin-bottom: 15px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 10px; font-size: 1.1rem; }
+        .question-item:last-child { border-bottom: none; }
+        .question-item span.choice { background: #f1f5f9; padding: 3px 8px; border-radius: 10px; margin: 0 5px; font-family: monospace; }
+
+        /* --- PHONICS LIST --- */
+        .phonics-group { background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 15px; padding: 15px; margin-bottom: 15px; }
+        .phonics-title { font-weight: bold; color: #15803d; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .word-list { font-size: 1.1rem; line-height: 1.6; color: #334155; }
+
+        /* --- SUB TABS --- */
+        .sub-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 15px; padding-bottom: 5px; scrollbar-width: none; }
+        .sub-tab-btn { background: #e2e8f0; border: none; padding: 8px 15px; border-radius: 20px; white-space: nowrap; font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .sub-tab-btn.active { background: var(--primary); color: white; }
+        .sub-content { display: none; }
+        .sub-content.active { display: block; }
+
+        .vocab-list { margin-bottom: 15px; background: #fff7ed; padding: 10px; border-radius: 10px; border: 1px dashed #fdba74; }
+        .vocab-tag { display: inline-block; background: #fff; padding: 2px 8px; border-radius: 15px; margin: 2px; font-weight: bold; color: #c2410c; font-size: 0.85rem; border: 1px solid #fed7aa; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; bottom: 0; width: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px);
+            border-top: 1px solid #e5e7eb; display: flex; padding-bottom: max(15px, env(safe-area-inset-bottom));
+            padding-top: 10px; box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05); border-top-left-radius: 25px; border-top-right-radius: 25px; z-index: 20;
+        }
+
+        .nav-item { flex: 1; text-align: center; font-size: 0.7rem; color: #94a3b8; transition: all 0.2s; }
+        .nav-item.active { color: var(--primary); transform: translateY(-5px); font-weight: bold; }
+        .nav-icon { display: block; font-size: 1.4rem; margin-bottom: 3px; }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Unit 5 Workbook</h1>
+        <p>Interactive Practice Exercises</p>
+    </header>
+
+    <main>
+        <!-- TAB 1: PHONICS -->
+        <div id="tab-phonics" class="section active">
+            <div class="card">
+                <h3>🔊 Phonics Drill Practice</h3>
+                <p style="font-size:0.9rem; color:#64748b;">Read the words aloud. Click the speaker to check.</p>
+
+                <div class="phonics-group">
+                    <div class="phonics-title">Long o (Page 1) <button class="speak-btn-sm"
+                            onclick="speak('for, fox, flow, soap, shop, sock, dog, dot, doe')">🔊</button></div>
+                    <div class="word-list">
+                        <div class="question-item" style="border:none;">1. Select the word with Long o: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="flow">flow</option><option value="for">for</option><option value="fox">fox</option></select></div>
+                        <div class="question-item" style="border:none;">2. Select the word with Long o: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="soap">soap</option><option value="shop">shop</option><option value="sock">sock</option></select></div>
+                        <div class="question-item" style="border:none;">3. Select the word with Long o: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="doe">doe</option><option value="dog">dog</option><option value="dot">dot</option></select></div>
+                    </div>
+                </div>
+
+                <div class="phonics-group">
+                    <div class="phonics-title">Vowel Sound as "cow" (ou/ow) (Page 7) <button class="speak-btn-sm"
+                            onclick="speak('town, two, tone, land, pond, round, hoe, how, who')">🔊</button></div>
+                    <div class="word-list">
+                        <div class="question-item" style="border:none;">1. Select the word with "ow" sound: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="town">town</option><option value="two">two</option><option value="tone">tone</option></select></div>
+                        <div class="question-item" style="border:none;">2. Select the word with "ow" sound: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="round">round</option><option value="land">land</option><option value="pond">pond</option></select></div>
+                        <div class="question-item" style="border:none;">3. Select the word with "ow" sound: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="how">how</option><option value="hoe">hoe</option><option value="who">who</option></select></div>
+                    </div>
+                </div>
+
+                <div class="phonics-group">
+                    <div class="phonics-title">Sound as "ue" in clue (ue/ui/ew) (Page 13) <button class="speak-btn-sm"
+                            onclick="speak('give, grow, glue, cool, cup, can, suit, sit, seat, blew, fruit')">🔊</button></div>
+                    <div class="word-list">
+                        <div class="question-item" style="border:none;">1. Select the word with "ue" sound: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="glue">glue</option><option value="give">give</option><option value="grow">grow</option></select></div>
+                        <div class="question-item" style="border:none;">2. Select the word with "ue" sound: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="cool">cool</option><option value="cup">cup</option><option value="can">can</option></select></div>
+                        <div class="question-item" style="border:none;">3. Select the word with "ue" sound: <select class="inline-input" style="width:auto;"><option value="">?</option><option value="suit">suit</option><option value="sit">sit</option><option value="seat">seat</option></select></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: VOCABULARY -->
+        <div id="tab-vocab" class="section">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="showSubTab('vocab', 'v1', this)">1. One, Two, Three</button>
+                <button class="sub-tab-btn" onclick="showSubTab('vocab', 'v2', this)">2. Yo-Yo Ma</button>
+                <button class="sub-tab-btn" onclick="showSubTab('vocab', 'v3', this)">3. Cruise Ship</button>
+            </div>
+
+            <!-- V1 -->
+            <div id="v1" class="sub-content active">
+                <div class="card">
+                    <h3>Sub-tab 1 (Reading 1)</h3>
+                    <div class="vocab-list">
+                        <span class="vocab-tag">one</span> <span class="vocab-tag">two</span> <span class="vocab-tag">wants</span> <span class="vocab-tag">from</span>
+                        <span class="vocab-tag">bought</span> <span class="vocab-tag">soccer</span> <span class="vocab-tag">ball</span>
+                    </div>
+
+                    <h4>Exercise: Fill in the blank</h4>
+                    <div class="question-item">1. I lost a mitten and have just <input type="text" class="inline-input"> left.</div>
+                    <div class="question-item">2. This note is <input type="text" class="inline-input"> Lee.</div>
+                    <div class="question-item">3. He ate <input type="text" class="inline-input"> eggs.</div>
+                    <div class="question-item">4. Shep <input type="text" class="inline-input"> to go outside.</div>
+                    <div class="question-item">5. My favorite sport is <input type="text" class="inline-input">.</div>
+                    <div class="question-item">6. Marco <input type="text" class="inline-input" style="width:80px;"> one soccer <input type="text" class="inline-input" style="width:80px;">.</div>
+                </div>
+            </div>
+
+            <!-- V2 -->
+            <div id="v2" class="sub-content">
+                <div class="card">
+                    <h3>Sub-tab 2 (Reading 2)</h3>
+                    <div class="vocab-list">
+                        <span class="vocab-tag">best</span> <span class="vocab-tag">know</span> <span class="vocab-tag">live</span> <span class="vocab-tag">big</span>
+                        <span class="vocab-tag">cello</span> <span class="vocab-tag">world</span> <span class="vocab-tag">play</span>
+                    </div>
+
+                    <h4>Exercise A. Build the word</h4>
+                    <div class="question-item">1. e i l v &rarr; <input type="text" class="inline-input" placeholder="live"></div>
+                    <div class="question-item">2. i b g &rarr; <input type="text" class="inline-input" placeholder="big"></div>
+                    <div class="question-item">3. p a l y &rarr; <input type="text" class="inline-input" placeholder="play"></div>
+                    <div class="question-item">4. t b e s &rarr; <input type="text" class="inline-input" placeholder="best"></div>
+
+                    <h4>Exercise B. Fill in the blank</h4>
+                    <div class="question-item">5. Dan wants to <input type="text" class="inline-input"> how to swim.</div>
+                    <div class="question-item">6. The family wants to <input type="text" class="inline-input"> in America.</div>
+                    <div class="question-item">7. Yo-Yo Ma likes to <input type="text" class="inline-input"> the <input type="text" class="inline-input">.</div>
+                </div>
+            </div>
+
+            <!-- V3 -->
+            <div id="v3" class="sub-content">
+                <div class="card">
+                    <h3>Sub-tab 3 (Reading 3)</h3>
+                    <div class="vocab-list">
+                        <span class="vocab-tag">where</span> <span class="vocab-tag">worked</span> <span class="vocab-tag">again</span>
+                        <span class="vocab-tag">chef</span> <span class="vocab-tag">cruise</span> <span class="vocab-tag">crew</span>
+                    </div>
+
+                    <h4>Exercise: Fill in the blank</h4>
+                    <div class="question-item">1. A <input type="text" class="inline-input"> cooks food.</div>
+                    <div class="question-item">2. I want to go on vacation on a <input type="text" class="inline-input"> ship.</div>
+                    <div class="question-item">3. Do you know <input type="text" class="inline-input"> my hat is?</div>
+                    <div class="question-item">4. I am tired because I <input type="text" class="inline-input"> hard all day.</div>
+                    <div class="question-item">5. The <input type="text" class="inline-input"> on a cruise ship helps.</div>
+                    <div class="question-item">6. Let's look at this <input type="text" class="inline-input"> book. (it is fun to read <input type="text" class="inline-input">!)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: GRAMMAR -->
+        <div id="tab-grammar" class="section">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="showSubTab('gram', 'g1', this)">1. Nouns</button>
+                <button class="sub-tab-btn" onclick="showSubTab('gram', 'g2', this)">2. Was/Were</button>
+                <button class="sub-tab-btn" onclick="showSubTab('gram', 'g3', this)">3. Simple Past</button>
+            </div>
+
+            <!-- G1 -->
+            <div id="g1" class="sub-content active">
+                <div class="card">
+                    <h3>Proper and Common Nouns</h3>
+                    <p style="background:#f0fdf4; padding:10px; border-radius:10px;">
+                        Proper nouns name a specific person or place (Capital letter).
+                    </p>
+
+                    <h4>Exercise: Name the nouns in the sentences</h4>
+                    <div class="question-item">1. Stephan rides a bike. <br><span class="choice">Proper</span>: <input type="text" class="inline-input" placeholder="Stephan"> <span class="choice">Common</span>: <input type="text" class="inline-input" placeholder="bike"></div>
+                    <div class="question-item">2. Jose has a new puppy. <br><span class="choice">Proper</span>: <input type="text" class="inline-input" placeholder="Jose"> <span class="choice">Common</span>: <input type="text" class="inline-input" placeholder="puppy"></div>
+                    <div class="question-item">3. New York is a fun city. <br><span class="choice">Proper</span>: <input type="text" class="inline-input" placeholder="New York"> <span class="choice">Common</span>: <input type="text" class="inline-input" placeholder="city"></div>
+                    
+                    <h4>Exercise: Fix capitalization</h4>
+                    <div class="question-item" style="font-size:1rem;">My friend is ava. We like to go to nelson beach. My friend felix likes the brookfield zoo!</div>
+                    <textarea class="practice-input" placeholder="Rewrite sentences with Capital Proper Nouns..."></textarea>
+                </div>
+            </div>
+
+            <!-- G2 -->
+            <div id="g2" class="sub-content">
+                <div class="card">
+                    <h3>Simple Past of Be: Was and Were</h3>
+                    <p style="background:#f0fdf4; padding:10px; border-radius:10px;">
+                        Use <b>was</b> with I, he, she, and it.<br>
+                        Use <b>were</b> with we, you, and they.
+                    </p>
+
+                    <h4>Exercise: Select was or were</h4>
+                    <div class="question-item">1. I <select class="inline-input"><option value="">?</option><option value="was">was</option><option value="were">were</option></select> happy last weekend.</div>
+                    <div class="question-item">2. We <select class="inline-input"><option value="">?</option><option value="was">was</option><option value="were">were</option></select> at the zoo.</div>
+                    <div class="question-item">3. The tiger <select class="inline-input"><option value="">?</option><option value="wasn't">wasn't</option><option value="weren't">weren't</option></select> big.</div>
+                    <div class="question-item">4. The lion <select class="inline-input"><option value="">?</option><option value="was">was</option><option value="were">were</option></select> the best.</div>
+                    <div class="question-item">5. I <select class="inline-input"><option value="">?</option><option value="was">was</option><option value="were">were</option></select> five last year. My sister <select class="inline-input"><option value="">?</option><option value="was">was</option><option value="were">were</option></select> four.</div>
+                    <div class="question-item">6. The days <select class="inline-input"><option value="">?</option><option value="wasn't">wasn't</option><option value="weren't">weren't</option></select> sunny. It <select class="inline-input"><option value="">?</option><option value="was">was</option><option value="were">were</option></select> warm.</div>
+                </div>
+            </div>
+
+            <!-- G3 -->
+            <div id="g3" class="sub-content">
+                <div class="card">
+                    <h3>The Simple Past</h3>
+                    <p style="background:#f0fdf4; padding:10px; border-radius:10px;">
+                        Add <b>-d</b> or <b>-ed</b> to regular verbs. Irregular verbs have different forms.
+                    </p>
+
+                    <h4>Exercise: Change verb to past</h4>
+                    <div class="question-item">1. (work) I <input type="text" class="inline-input" placeholder="worked"> at school.</div>
+                    <div class="question-item">2. (play) We <input type="text" class="inline-input" placeholder="played"> at the beach.</div>
+                    <div class="question-item">3. (call) Ava <input type="text" class="inline-input" placeholder="called"> her mom.</div>
+                    <div class="question-item">4. (eat) We <input type="text" class="inline-input" placeholder="ate"> lunch early.</div>
+                    
+                    <h4>Exercise: Choose the right word</h4>
+                    <div class="question-item">5. I <select class="inline-input"><option value="">?</option><option value="did">did</option><option value="did not">did not</option></select> make a cake. I <select class="inline-input" style="width:120px;"><option value="">?</option><option value="made">made</option><option value="maded">maded</option></select> a pie.</div>
+                    <div class="question-item">6. Tom <select class="inline-input" style="width:120px;"><option value="">?</option><option value="wrote">wrote</option><option value="writed">writed</option></select> a poem.</div>
+                    <div class="question-item">7. <select class="inline-input" style="width:140px;"><option value="">?</option><option value="When did">When did</option><option value="Did when">Did when</option></select> they come over? They <select class="inline-input" style="width:120px;"><option value="">?</option><option value="came">came</option><option value="comed">comed</option></select> over last night.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: WRITING -->
+        <div id="tab-writing" class="section">
+            <div class="card">
+                <h3>✍️ Writing Workshop</h3>
+
+                <h4>Write a Narrative (Page 20)</h4>
+                <p>Think of something interesting that really happened to you. Write a story about it.</p>
+                <div style="background:#fff; padding:10px; border:1px solid #ccc; font-style:italic; margin-bottom:10px; border-radius:8px;">
+                    "Last night, I was outside with my dad. It was dark. We saw an animal. It looked like a dog. Then smaller animals followed it. They were babies. It was a raccoon family!"
+                </div>
+                
+                <p style="color:#0369a1; font-weight:bold; margin-bottom:5px;">Mapping the Story</p>
+                <textarea class="practice-input" style="height:60px;" placeholder="Beginning..."></textarea>
+                <textarea class="practice-input" style="height:60px;" placeholder="Middle..."></textarea>
+                <textarea class="practice-input" style="height:60px;" placeholder="End..."></textarea>
+
+                <p style="color:#1d4ed8; font-weight:bold; margin-bottom:5px; margin-top:20px;">Now write your full story here:</p>
+                <textarea class="practice-input" style="height:200px;" placeholder="Once upon a time..."></textarea>
+
+                <button class="speak-btn" style="width:100%; border-radius:15px; margin-top:10px;"
+                    onclick="speak('Great writing! Show your teacher.')">✅ Finish</button>
+            </div>
+        </div>
+
+    </main>
+
+    <nav>
+        <div class="nav-item active" onclick="switchTab('phonics', this)"><span class="nav-icon">🔊</span>Phonics</div>
+        <div class="nav-item" onclick="switchTab('vocab', this)"><span class="nav-icon">🔤</span>Vocab</div>
+        <div class="nav-item" onclick="switchTab('grammar', this)"><span class="nav-icon">📝</span>Grammar</div>
+        <div class="nav-item" onclick="switchTab('writing', this)"><span class="nav-icon">✍️</span>Write</div>
+    </nav>
+
+    <script>
+        // --- TTS Logic ---
+        let voices = [];
+        const loadVoices = () => { voices = window.speechSynthesis.getVoices(); };
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+        }
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            if (voices.length === 0) loadVoices();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.8;
+            const usVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Samantha')) || voices.find(v => v.lang === 'en-US');
+            if (usVoice) msg.voice = usVoice;
+            window.speechSynthesis.speak(msg);
+        }
+
+        // --- Tab Logic ---
+        function switchTab(id, el) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('tab-' + id).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+            document.querySelector('.section.active').parentElement.scrollTop = 0;
+        }
+
+        function showSubTab(group, id, el) {
+            const parent = el.closest('.section');
+            parent.querySelectorAll('.sub-content').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
